@@ -18,6 +18,22 @@ TARGET_INCLUDES_MIUI_CAMERA := true
 # Inherit from apollo device
 $(call inherit-product, device/xiaomi/apollo/device.mk)
 
+RISING_MAINTAINER="Murtaza Kolachi"
+
+# Gms 
+WITH_GMS := false
+TARGET_CORE_GMS := false
+TARGET_CORE_GMS_EXTRAS := false
+
+# Ship Pixel Launcher
+TARGET_DEFAULT_PIXEL_LAUNCHER := false
+
+# disable/enable blur support, default is false
+TARGET_ENABLE_BLUR := true
+
+# Rising Maintainer
+RISING_MAINTAINER := Murtaza Kolachi
+
 PRODUCT_NAME := lineage_apollo
 PRODUCT_DEVICE := apollo
 PRODUCT_MANUFACTURER := Xiaomi
@@ -28,7 +44,14 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="apollo_global-user 12 RKQ1.211001.001 V14.0.4.0.SJDMIXM release-keys" \
-    BuildFingerprint=Xiaomi/apollo_global/apollo:12/RKQ1.211001.001/V14.0.4.0.SJDMIXM:user/release-keys
+    BuildFingerprint=Xiaomi/apollo_global/apollo:12/RKQ1.211001.001/V14.0.4.0.SJDMIXM:user/release-keys \
+    RisingChipset="Snapdragon 865 (7nm)" \
+    RisingMaintainer="Murtaza Kolachi"
+
+# Fix Non-A/B OTA packaging script legacy requirements
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.build.product=apollo \
+    ro.build.device=apollo
 
 # Keys
 -include vendor/lineage-priv/keys/keys.mk
