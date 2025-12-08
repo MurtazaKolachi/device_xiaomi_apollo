@@ -15,6 +15,15 @@ $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 TARGET_USES_MIUI_CAMERA := true
 TARGET_INCLUDES_MIUI_CAMERA := true
 
+# Bootanimation Resolution
+TARGET_BOOT_ANIMATION_RES := 1080
+
+# LunarisOS Flags
+WITH_GMS := false
+TARGET_OPTIMIZED_DEXOPT := true
+TARGET_DEFAULT_PIXEL_LAUNCHER := false
+TARGET_ENABLE_BLUR := true
+
 # Inherit from apollo device
 $(call inherit-product, device/xiaomi/apollo/device.mk)
 
