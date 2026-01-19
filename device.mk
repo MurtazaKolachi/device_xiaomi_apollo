@@ -129,6 +129,8 @@ PRODUCT_PACKAGES += \
     libmegface \
     libpiex_shim
 
+$(call soong_config_set,camera,override_format_from_reserved,true)
+
 # Consumer IR
 PRODUCT_PACKAGES += \
     android.hardware.ir-service.lineage
