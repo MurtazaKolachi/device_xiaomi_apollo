@@ -314,17 +314,15 @@ include device/xiaomi/camera/miuicamera.mk
 # Overlays
 PRODUCT_PACKAGES += \
     CarrierConfigOverlayCommon \
+    CustomSettingsOverlayCommon \
     DeviceAsWebcamResCommon \
     FrameworkResOverlayCommon \
-    LineageDialerOverlayCommon \
-    LineageSettingsOverlayCommon \
     SettingsOverlayCommon \
     SettingsProviderOverlayCommon \
     SystemUIOverlayCommon \
     TelephonyOverlayCommon \
     WifiResourcesOverlayCommon \
     FrameworkResOverlayDevice \
-    LineageSDKOverlayDevice \
     SettingsOverlayDevice \
     SystemUIOverlayDevice
 
