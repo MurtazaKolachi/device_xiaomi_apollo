@@ -142,3 +142,7 @@ genfscon sysfs /devices/platform/soc/soc:oem_rf_cable/wakeup                    
 
 # Sensor
 genfscon sysfs /devices/virtual/touch/touch_dev/palm_sensor                                   u:object_r:vendor_sysfs_palm_sensor:s0
+
+# Mi_Thermald
+genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/card0-DSI-1/thermal_hbm_disabled                                              u:object_r:vendor_sysfs_hbm:s0
+genfscon sysfs /devices/platform/soc/ae00000.qcom,mdss_mdp/drm/card0/card0-Virtual-1/thermal_hbm_disabled                                          u:object_r:vendor_sysfs_hbm:s0
