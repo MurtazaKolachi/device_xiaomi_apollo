@@ -7,3 +7,5 @@ allow init adsprpcd_file:file mounton;
 
 # Let system init unmount the SPU partition during shutdown.
 allow init vendor_spunvm_file:filesystem unmount;
+
+dontaudit init sysfs:file setattr;
