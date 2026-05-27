@@ -1,6 +1,7 @@
 # System-owned thermal preference exposed read-only to vendor consumers.
 system_restricted_prop(xiaomi_thermal_profile_prop)
 
+not_recovery(`
 app_domain(devicesettings_app)
 
 # Access standard system services
@@ -19,10 +20,9 @@ allow devicesettings_app system_app_data_file:{ file lnk_file } create_file_perm
 # Allow binder communication with gpuservice
 binder_call(devicesettings_app, gpuservice)
 
-# Allow XiaomiParts to search/read/write sysfs_leds
+# Allow XiaomiParts to search sysfs_leds and write to sysfs_leds_devicesettings
 allow devicesettings_app sysfs_leds:dir search;
-allow devicesettings_app sysfs_leds:file rw_file_perms;
-
+allow devicesettings_app sysfs_leds_devicesettings:file rw_file_perms;
 # Allow XiaomiParts to write to sysfs_thermal
 allow devicesettings_app sysfs_thermal:file w_file_perms;
 
@@ -31,6 +31,6 @@ allow devicesettings_app sysfs_htsr:file rw_file_perms;
 
 # Allow DeviceSettings to get settingsdebug.instant.packages prop
 get_prop(devicesettings_app, settingslib_prop)
-
 # Core-domain XiaomiParts owns this system property; init applies the map.
 set_prop(devicesettings_app, xiaomi_thermal_profile_prop)
+')
