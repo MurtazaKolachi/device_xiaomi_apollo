@@ -9,3 +9,5 @@ allow init adsprpcd_file:file mounton;
 allow init vendor_spunvm_file:filesystem unmount;
 
 dontaudit init sysfs:file setattr;
+
+allow init sysfs_ufs_power:file { open write setattr };
