@@ -11,3 +11,5 @@ allow init vendor_spunvm_file:filesystem unmount;
 dontaudit init sysfs:file setattr;
 
 allow init sysfs_ufs_power:file { open write setattr };
+
+allow init tmpfs:blk_file { getattr open read ioctl map };
