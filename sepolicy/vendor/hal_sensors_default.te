@@ -17,3 +17,6 @@ allow hal_sensors_default vendor_sysfs_palm_sensor:file rw_file_perms;
 
 # Access to ADSP properties
 get_prop(hal_sensors_default, vendor_adsprpc_prop)
+
+# Access to product sensor properties
+get_prop(hal_sensors_default, product_sensor_prop)
