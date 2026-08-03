@@ -89,4 +89,7 @@
         <item>80</item>
         <item>100</item>
     </string-array>
+
+    <!-- Flashlight Tile -->
+    <string name="torch_tile_title">Flashlight</string>
 </resources>
