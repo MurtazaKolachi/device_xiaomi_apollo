@@ -30,3 +30,6 @@ type mdm_tombstone_data_file, data_file_type, file_type;
 type sysfs_torch, fs_type, sysfs_type;
 
 type vendor_sysfs_hbm, fs_type, sysfs_type;
+
+# Lineage charging-speed preference (restrict_chg only).
+type vendor_sysfs_charging_speed, fs_type, sysfs_type;
