@@ -28,7 +28,7 @@
 #
 
 #
-# start ril-daemon only for targets on which radio is present
+# start qcrild only for targets on which radio is present
 #
 baseband=`getprop ro.baseband`
 sgltecsfb=`getprop persist.vendor.radio.sglte_csfb`
@@ -39,24 +39,19 @@ case "$baseband" in
     "apq" | "sda" | "qcs" )
 #    setprop ro.vendor.radio.noril yes
     setprop ro.vendor.radio.noril true
-    stop ril-daemon
-    stop vendor.ril-daemon
     stop vendor.qcrild
 esac
 
 case "$baseband" in
     "msm" | "csfb" | "svlte2a" | "mdm" | "mdm2" | "sglte" | "sglte2" | "dsda2" | "unknown" | "dsda3" | "sdm" | "sdx" | "sm6")
 
+
+    # The current SM8250 vendor image ships qcrild only.
     start vendor.qcrild
 
     case "$baseband" in
-        "svlte2a" | "csfb")
-          start qmiproxy
-        ;;
         "sglte" | "sglte2" )
-          if [ "x$sgltecsfb" != "xtrue" ]; then
-              start qmiproxy
-          else
+          if [ "x$sgltecsfb" = "xtrue" ]; then
               setprop persist.vendor.radio.voice.modem.index 0
           fi
         ;;
