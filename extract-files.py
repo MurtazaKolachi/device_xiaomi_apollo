@@ -59,7 +59,7 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .binary_regex_replace(b'\x47\x03\xc0\x3d', b'\x47\x03\x40\xfd'),
     'system_ext/lib64/libimsmedia_jni.so': blob_fixup()
-        .binary_regex_replace(b'\x28\x03\x80\x52', b'\xe8\x02\x80\x52')
+        .binary_regex_replace(b'\\(\x03\x80\x52', b'\xe8\x02\x80\x52')
         .binary_regex_replace(b'\x23\x03\x80\x52', b'\xe3\x02\x80\x52'),
     'vendor/lib64/sensors.mius.proximity.so': blob_fixup()
         .binary_regex_replace(b'\x93\x00\x80\x12', b'\x13\x00\x80\x52'),
