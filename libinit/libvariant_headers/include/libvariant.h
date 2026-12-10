@@ -18,6 +18,7 @@ struct variant_info {
     std::string marketname;
     std::string mod_device;
     std::string model;
+    std::string name;
     std::string build_fingerprint;
 
     bool nfc;
