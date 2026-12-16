@@ -53,6 +53,12 @@ sh_binary {
     vendor: true,
 }
 
+sh_binary {
+    name: "init.mi.zram.sh",
+    src: "bin/init.mi.zram.sh",
+    vendor: true,
+}
+
 // fstab
 soong_config_module_type {
     name: "xiaomi_kona_rootdir_prebuilt_etc",

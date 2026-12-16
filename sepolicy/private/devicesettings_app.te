@@ -33,4 +33,9 @@ allow devicesettings_app sysfs_htsr:file rw_file_perms;
 get_prop(devicesettings_app, settingslib_prop)
 # Core-domain XiaomiParts owns this system property; init applies the map.
 set_prop(devicesettings_app, xiaomi_thermal_profile_prop)
+
+# Allow XiaomiParts to read live ZRAM state and set ZRAM configuration props.
+r_dir_file(devicesettings_app, sysfs_zram)
+allow devicesettings_app proc_swaps:file r_file_perms;
+set_prop(devicesettings_app, xiaomi_zram_prop)
 ')

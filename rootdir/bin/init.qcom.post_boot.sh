@@ -46,7 +46,12 @@ function read_mem_total() {
 }
 
 function configure_zram_parameters() {
-    # Never change the compressor or reformat an initialized ZRAM device.
+    if [ -x /vendor/bin/init.mi.zram.sh ]; then
+        /vendor/bin/init.mi.zram.sh
+        return $?
+    fi
+
+    # Fallback if init.mi.zram.sh is unavailable.
     [ -r /sys/block/zram0/disksize ] || return 0
     disksize=$(cat /sys/block/zram0/disksize) || return 1
     case "$disksize" in

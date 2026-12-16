@@ -56,8 +56,40 @@
     <!-- High Touch Polling -->
     <string name="htsr_title">Touch Responsiveness</string>
     <string name="htsr_enable_title">Increase Touch Responsiveness</string>
-    <string name="htsr_enable_summary">Increases touch polling rate to decrease latency</string>    
+    <string name="htsr_enable_summary">Increases touch polling rate to decrease latency</string>
 
     <!-- Flashlight Tile -->
     <string name="torch_tile_title">Flashlight</string>
+
+    <!-- ZRAM -->
+    <string name="zram_title">ZRAM</string>
+    <string name="zram_summary">Configure compressed RAM swap size, algorithm, and swappiness</string>
+    <string name="zram_enable_title">Enable ZRAM</string>
+    <string name="zram_status_title">Current status</string>
+    <string name="zram_status_applying">Applying ZRAM configuration…</string>
+    <string name="zram_status_disabled">Disabled</string>
+    <string name="zram_status_active">Active: %1$s (%2$s) • Used: %3$s (%4$s compressed)</string>
+    <string name="zram_status_reboot_pending">Saved — will apply on next reboot (memory busy)</string>
+    <string name="zram_size_title">ZRAM size</string>
+    <string name="zram_size_gb">%1$d GB</string>
+    <string name="zram_comp_title">Compression algorithm</string>
+    <string name="zram_swappiness_title">Swappiness</string>
+    <string name="zram_footer_description">ZRAM creates a compressed swap space in RAM to keep more apps in memory. Larger sizes improve multitasking, while zstd compresses more tightly at a slightly higher CPU cost than lz4. Changes apply live; if memory is heavily in use, they will take effect after reboot.</string>
+
+    <string-array name="zram_swappiness_entries" translatable="false">
+        <item>0 (Minimal)</item>
+        <item>20 (Low)</item>
+        <item>40 (Moderate)</item>
+        <item>60 (Default)</item>
+        <item>80 (High)</item>
+        <item>100 (Aggressive)</item>
+    </string-array>
+    <string-array name="zram_swappiness_values" translatable="false">
+        <item>0</item>
+        <item>20</item>
+        <item>40</item>
+        <item>60</item>
+        <item>80</item>
+        <item>100</item>
+    </string-array>
 </resources>
