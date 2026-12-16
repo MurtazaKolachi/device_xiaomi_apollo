@@ -150,6 +150,23 @@ service vendor.thermal-map-india /vendor/bin/init.mi.thermal-map.sh india
     disabled
     oneshot
 
+# User-configurable ZRAM settings applied asynchronously via XiaomiParts.
+on property:vendor.post_boot.parsed=1 && property:persist.sys.xiaomi.zram.size=*
+    start vendor.zram-setup
+
+on property:vendor.post_boot.parsed=1 && property:persist.sys.xiaomi.zram.comp=*
+    start vendor.zram-setup
+
+on property:vendor.post_boot.parsed=1 && property:persist.sys.xiaomi.zram.swappiness=*
+    start vendor.zram-setup
+
+service vendor.zram-setup /vendor/bin/init.mi.zram.sh
+    class late_start
+    user root
+    group root system
+    disabled
+    oneshot
+
 on boot
     chown system system /sys/class/touch/touch_dev/palm_sensor
     chown system system /sys/class/touch/touch_dev/partial_diff_data
