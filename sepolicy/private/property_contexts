@@ -67,3 +67,8 @@ ro.input.resampling u:object_r:exported_default_prop:s0 exact bool
 
 # XiaomiParts thermal region selector
 persist.sys.xiaomi.thermal.map u:object_r:xiaomi_thermal_profile_prop:s0 exact enum global india
+
+# XiaomiParts ZRAM configuration
+persist.sys.xiaomi.zram.size u:object_r:xiaomi_zram_prop:s0 exact uint
+persist.sys.xiaomi.zram.comp u:object_r:xiaomi_zram_prop:s0 exact enum lz4 zstd
+persist.sys.xiaomi.zram.swappiness u:object_r:xiaomi_zram_prop:s0 exact uint

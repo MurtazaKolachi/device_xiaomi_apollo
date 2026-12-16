@@ -383,6 +383,7 @@ PRODUCT_PACKAGES += \
     init.mdm.sh \
     init.mi.btmac.sh \
     init.mi.thermal-map.sh \
+    init.mi.zram.sh \
     init.qcom.early_boot.sh \
     init.qcom.post_boot.sh \
     init.qcom.sh \
