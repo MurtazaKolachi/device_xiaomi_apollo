@@ -327,7 +327,8 @@ PRODUCT_PACKAGES += \
     FrameworkResOverlayDevice \
     LineageSDKOverlayDevice \
     SettingsOverlayDevice \
-    SystemUIOverlayDevice
+    SystemUIOverlayDevice \
+    ResurrectedUpdaterOverlay
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
