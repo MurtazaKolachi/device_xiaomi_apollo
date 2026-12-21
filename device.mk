@@ -4,6 +4,26 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Platform (must be defined before vendor/aospa -> device/qcom/common/common.mk)
+TARGET_BOARD_PLATFORM := kona
+
+# PenguinOS flags
+TARGET_USES_BLUR := true
+TARGET_EXCLUDES_APERTURE := true
+TARGET_USES_MIUI_CAMERA := true
+TARGET_INCLUDES_MIUI_CAMERA := true
+
+# QTI common components (Perf HAL + configs for kona)
+TARGET_COMMON_QTI_COMPONENTS += perf
+
+# Exclude unused vendor/qcom/common gps-legacy component (apollo supplies its own GPS stack)
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -vendor/qcom/common/vendor/gps-legacy
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildDesc="apollo_global-user 12 RKQ1.211001.001 V14.0.4.0.SJDMIXM release-keys" \
+    BuildFingerprint=Xiaomi/apollo_global/apollo:12/RKQ1.211001.001/V14.0.4.0.SJDMIXM:user/release-keys
+
 # Setup dalvik vm configs
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
@@ -13,9 +33,6 @@ PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := speed
 # UI buffer recovery
 PRODUCT_RELEASE_CONFIG_MAPS += \
     device/xiaomi/apollo/configs/release/release_config_map.textproto
-
-# Add common definitions for Qualcomm
-$(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -140,7 +157,7 @@ $(call soong_config_set_bool,camera,override_format_from_reserved,true)
 
 # Consumer IR
 PRODUCT_PACKAGES += \
-    android.hardware.ir-service.lineage
+    android.hardware.ir-service.xiaomi
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
@@ -162,7 +179,7 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
     vendor.qti.hardware.display.allocator-service \
     vendor.qti.hardware.display.composer-service \
-    vendor.qti.hardware.memtrack-service
+    android.hardware.memtrack-service.example
 
 # Dolby
 $(call inherit-product, hardware/dolby/dolby.mk)
@@ -192,10 +209,6 @@ $(call soong_config_set,lineage_health,fast_charge_value_fast_charge,0)
 
 PRODUCT_PACKAGES += \
     android.hardware.health-service.qti_recovery
-
-# HotwordEnrollement app permissions
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
 
 # IFAAService
 PRODUCT_PACKAGES += \
@@ -227,11 +240,12 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init.kgsl-tracing.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.kgsl-tracing.rc
 
 # Kernel
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
 
 # Lights
 PRODUCT_PACKAGES += \
-    android.hardware.light-service.lineage
+    vendor.qti.hardware.lights.service
 
 # Lineage Health
 PRODUCT_PACKAGES += \
@@ -317,15 +331,12 @@ PRODUCT_PACKAGES += \
     DeviceAsWebcamResCommon \
     FrameworkResOverlayCommon \
     LineageDialerOverlayCommon \
-    LineageSDKOverlayCommon \
-    LineageSettingsOverlayCommon \
     SettingsOverlayCommon \
     SettingsProviderOverlayCommon \
     SystemUIOverlayCommon \
     TelephonyOverlayCommon \
     WifiResourcesOverlayCommon \
     FrameworkResOverlayDevice \
-    LineageSDKOverlayDevice \
     SettingsOverlayDevice \
     SystemUIOverlayDevice
 
@@ -333,21 +344,6 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
-
-PRODUCT_PACKAGES += \
-    vendor_bt_firmware_mountpoint \
-    vendor_dsp_mountpoint \
-    vendor_firmware_mnt_mountpoint
-
-# Power
-PRODUCT_PACKAGES += \
-    android.hardware.power-service.lineage-libperfmgr \
-    libqti-perfd-client \
-    libperfmgr
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
-    $(LOCAL_PATH)/configs/msm_irqbalance.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance.conf
 
 # Public libraries
 PRODUCT_COPY_FILES += \
@@ -395,26 +391,16 @@ PRODUCT_SHIPPING_API_LEVEL := 29
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/google/interfaces \
-    hardware/google/pixel \
-    hardware/google/pixel/power-libperfmgr \
-    hardware/lineage/interfaces/power-libperfmgr \
-    hardware/qcom-caf/common/libqti-perfd-client \
+    hardware/qcom/wlan/qcwcn \
+    hardware/qcom-caf/sm8250/audio \
     hardware/xiaomi \
-    vendor/qcom/opensource/usb/etc
+    vendor/qcom/opensource/data-ipa-cfg-mgr-legacy
 
 # Telephony
 PRODUCT_PACKAGES += \
-    ims-ext-common \
-    ims_ext_common.xml \
-    qti-telephony-hidl-wrapper \
-    qti_telephony_hidl_wrapper.xml \
-    qti-telephony-utils \
-    qti_telephony_utils.xml \
-    telephony-ext \
     xiaomi-telephony-stub
 
 PRODUCT_BOOT_JARS += \
-    telephony-ext \
     xiaomi-telephony-stub
 
 # Thermal
