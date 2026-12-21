@@ -9,9 +9,7 @@ dontaudit {
   vendor_cnd
   vendor_dpmd
   vendor_hal_imsrtp
-  vendor_hal_rcsservice
-  vendor_ims
-  vendor_netmgrd
+  vendor_ims_service
   vendor_qti
   vendor_qtelephony
   vendor_sensors_qti
