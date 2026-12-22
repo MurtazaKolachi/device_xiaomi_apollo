@@ -12,8 +12,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
 # Inherit from the custom device configuration.
 $(call inherit-product, device/xiaomi/apollo/device.mk)
 
-# Build Vanilla (without GMS).
-TARGET_DISABLES_GMS := true
+# Default to Vanilla (without GMS); override with -g / TARGET_DISABLES_GMS=false for GMS.
+TARGET_DISABLES_GMS ?= true
 
 # Inherit from the AOSPA configuration.
 $(call inherit-product, vendor/aospa/target/product/aospa-target.mk)
