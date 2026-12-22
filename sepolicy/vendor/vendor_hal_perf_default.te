@@ -1,0 +1,2 @@
+# Allow perf HAL to access UFS clock scaling nodes
+allow vendor_hal_perf_default sysfs_ufs_power:file rw_file_perms;

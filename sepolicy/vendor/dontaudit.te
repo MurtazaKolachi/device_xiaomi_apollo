@@ -1,3 +1,5 @@
 dontaudit vendor_ims_service vendor_diag_device:chr_file rw_file_perms;
 dontaudit untrusted_app ashmem_device:chr_file open;
 dontaudit rild default_prop:file read;
+dontaudit appdomain vendor_hal_perf2_service:service_manager find;
+dontaudit appdomain vendor_dpmtcm_socket:sock_file write;

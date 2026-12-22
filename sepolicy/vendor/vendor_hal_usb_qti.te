@@ -1,0 +1,3 @@
+# Allow QTI USB HAL to search sysfs_udc and read USB controller state
+allow vendor_hal_usb_qti sysfs_udc:dir search;
+r_dir_file(vendor_hal_usb_qti, vendor_sysfs_usb_controller)
