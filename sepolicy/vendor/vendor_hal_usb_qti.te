@@ -1,0 +1,2 @@
+# Allow QTI USB HAL to search sysfs_udc
+allow vendor_hal_usb_qti sysfs_udc:dir search;
