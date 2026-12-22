@@ -1,2 +1,5 @@
 # Allow GPU capability queries to discover the legacy same-process mapper HAL.
 allow gpuservice hal_graphics_mapper_hwservice:hwservice_manager find;
+
+# Kernel 4.19 lacks GPU work BPF map support
+dontaudit gpuservice fs_bpf:file getattr;
