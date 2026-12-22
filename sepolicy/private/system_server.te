@@ -5,3 +5,7 @@ dontaudit system_server binderfs_logs_transactions:file r_file_perms;
 dontaudit system_server bootloader_prop:property_service set;
 
 get_prop(system_server, usb_uvc_enabled_prop)
+
+# Silence benign read probes on WFD/vendor default props
+dontaudit system_server vendor_wfd_sys_prop:file r_file_perms;
+dontaudit system_server vendor_default_prop:file r_file_perms;

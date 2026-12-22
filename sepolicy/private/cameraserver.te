@@ -1,0 +1,2 @@
+# Silence benign cameraserver probe of QTI GPP property
+dontaudit cameraserver vendor_sys_gpp_prop:file r_file_perms;
